@@ -14,9 +14,14 @@ track. Free, no ads and no payments in the current release build.
   labelled *simulated* pilot/ATC voice exchange, not a real recording.
   All counted planes are shown; the header states how many are in view
   versus near the selected city.
-- **Buses (live)** — live GPS buses across 16 Indian networks, with
-  city chips and AC / Electric / Non-AC categories. Dense areas are
-  decluttered by zoom with a labelled "nearest shown" count.
+- **Buses (live)** — live GPS buses across 16 Indian networks (the
+  16 reclaim.city systems with live buses, of 73 catalogued; the
+  rest are timetable-only and are not shown as live), with city
+  chips and AC / Electric / Non-AC categories. Delhi NCR includes
+  Gurugram GMCBL and Odisha includes CRUT Ama Bus. GPS fixes older
+  than 5 minutes are dropped, parked buses are labelled, and dense
+  areas are decluttered by zoom (60/90/120 by zoom) with a labelled
+  "nearest shown" count. Polling is 15s or slower.
 - **Trains (scheduled)** — positions are computed from the official
   Indian Railways timetable and placed along real railway-track
   geometry. They are clearly labelled **SCHEDULED** in the app: this is
