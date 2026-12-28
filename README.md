@@ -1,75 +1,90 @@
-# TrackBharat — Android APK via GitHub Actions
+# TrackBharat — Live Transport for India
 
 Developer: **Entertain Studio** · Package: `com.entertainstudio.trackbharat`
 
-This folder is a complete Capacitor project. GitHub Actions compiles
-the APK in the cloud — no Android Studio needed on your PC.
+TrackBharat is an Android app that shows live transport across India on one
+clean map: live flights, live buses, and scheduled trains on the railway
+track. Free, no ads and no payments in the current release build.
 
-## Get your APK (5 minutes)
+## Modes
 
-1. Create a new GitHub repository (private is fine).
-2. Push this whole folder to it:
-   ```
-   git init
-   git add .
-   git commit -m "Flight Radar Android"
-   git branch -M main
-   git remote add origin https://github.com/<you>/<repo>.git
-   git push -u origin main
-   ```
-3. On GitHub, open the **Actions** tab → **Build Android APK** →
-   **Run workflow** (it also runs automatically on push to main).
-4. When the run finishes (~3-5 min), open it and download the
-   **flight-radar-debug-apk** artifact — inside is `app-debug.apk`.
-5. Copy the APK to your Android phone and install it (allow
-   "install from unknown apps" for your file manager/browser when
-   Android asks). This is a debug-signed APK for personal use.
+- **Flights (live)** — live aircraft around Indian cities, including
+  helicopters. Tap a plane for a route chip, then use the separate
+  Details, Follow and Hear pilot controls. Hear pilot is a clearly
+  labelled *simulated* pilot/ATC voice exchange, not a real recording.
+  All counted planes are shown; the header states how many are in view
+  versus near the selected city.
+- **Buses (live)** — live GPS buses across 16 Indian networks, with
+  city chips and AC / Electric / Non-AC categories. Dense areas are
+  decluttered by zoom with a labelled "nearest shown" count.
+- **Trains (scheduled)** — positions are computed from the official
+  Indian Railways timetable and placed along real railway-track
+  geometry. They are clearly labelled **SCHEDULED** in the app: this is
+  not live GPS. Train details show the full route timeline with exact
+  station names and timings, the current scheduled station marked, and
+  a "Check live on NTES" link to the official NTES site.
+- **Ships** — coming soon in the Play build.
 
-## What's inside
+## Map and data
 
-- `www/` — standalone web bundle (incl. bundled pilot/ATC voice
-  clips). It calls adsb.lol and Wikimedia Commons directly from
-  the app; no server needed. Flights only for the first Play
-  release — buses/trains/ships show "Coming soon".
-  `window.__FR_STANDALONE__` switches the app to direct-API mode.
-- `capacitor.config.ts` — app id `com.entertainstudio.trackbharat`, name
-  "TrackBharat", native HTTP bridge enabled (adsb.lol has no CORS
-  headers, so plain WebView fetch would be blocked).
-- `.github/workflows/build-apk.yml` — Node 22 + Java 21 +
-  Capacitor 8 (SDK 36), `cap add android`, location permissions,
-  `scripts/inject-android.mjs --skip-mappls`, `assembleDebug`.
-  Debug builds show the web fallback tiles: a debug signature
-  cannot authenticate to Mappls.
-- `.github/workflows/build-play.yml` — manual-only signed Play
-  AAB: decodes keystore + Mappls config from GitHub secrets,
-  injects SDK 36 / current versionCode+versionName (see scripts/inject-android.mjs) /
-  Mappls SDK, `gradlew bundleRelease`.
-- `native/mappls/MapplsMapPlugin.java` — native Mappls basemap
-  behind the WebView (single map provider in the Play build,
-  Mappls logo/copyright visible). Config files
-  (`<appId>.a.conf` / `.a.olf`) are never committed.
-
-## Updating the app later
-
-Re-export `www/` from the web build, commit, push — the
-workflow rebuilds the APK automatically.
-
-## Play Store path
-
-1. Add GitHub secrets (Settings → Secrets and variables →
-   Actions): `KEYSTORE_BASE64`, `KEYSTORE_PASSWORD`, `KEY_ALIAS`,
-   `KEY_PASSWORD`, `MAPPLS_A_CONF_BASE64`, `MAPPLS_A_OLF_BASE64`,
-   `MAPPLS_CONFIG_BASENAME` (the part before `.a.conf`, e.g.
-   `app1797968426502i1520707093`). Base64-encode files with
-   `base64 -w0 file` (Linux) / `[Convert]::ToBase64String([IO.File]::ReadAllBytes("file"))`
-   (PowerShell). Never commit the keystore or Mappls config.
-2. Actions → **Build Play AAB (signed)** → Run workflow. Check the
-   printed signing SHA-256 matches the Mappls registration.
-3. Download the `trackbharat-play-aab-*` artifact, upload to Play
-   Console, enrol in Play App Signing. Keep the upload keystore
-   backed up offline — losing it blocks updates.
-- Licences: flight data adsb.lol (ODbL 1.0, attribution in-app),
-  map © Mappls · CE Info Systems Ltd. (logo/copyright in-app),
-  photos Wikimedia Commons with per-photo credit/licence,
-  pilot/ATC voices are simulated ElevenLabs audio disclosed
+- Android Play build: native **Mappls** map (single provider, Mappls
+  logo/copyright visible in-app). The web prototype uses a fallback
+  map; Mappls is Android-only.
+- Flight data: adsb.lol, served through a shared cache so one
+  upstream poll serves every install. Attribution in-app.
+- Bus data: operator data via reclaim.city, credited in-app with a
+  link per network.
+- Railway track geometry: OpenStreetMap contributors, used to place
+  scheduled trains on the track line.
+- Train timetable: Trains at a Glance 2026 (Indian Railways), shown
+  as scheduled times.
+- Aircraft photos: Wikimedia Commons, with per-photo credit/licence
   in-app.
+
+## Build
+
+This is a Capacitor 8 project (Android SDK 36). GitHub Actions builds
+it in the cloud — no Android Studio needed.
+
+- **Signed Play build:** Actions → **Build Play AAB (signed)** →
+  **Run workflow** (fresh run on `main`; do not re-run an old run).
+  The artifact contains the signed AAB and a signed APK for direct
+  install. The artifact name carries the app version.
+- Signing and Mappls configuration are injected from GitHub Actions
+  secrets at build time. Secret *names* used by the workflow:
+  `KEYSTORE_BASE64`, `KEYSTORE_PASSWORD`, `KEY_ALIAS`,
+  `KEY_PASSWORD`, `MAPPLS_A_CONF_BASE64`, `MAPPLS_A_OLF_BASE64`,
+  `MAPPLS_CONFIG_BASENAME`. Never commit a keystore, password or
+  Mappls config file, and never paste secret values into issues, PRs
+  or docs.
+- The older debug-APK workflow is not the release path.
+
+## Screenshots
+
+<!-- Add screenshots/ with final-build captures: flights map, plane
+     tapped, flight details, Follow, buses map, trains map with the
+     SCHEDULED label readable, train details timeline, Vande Bharat
+     sub-tab. Do not crop out the scheduled-positions label. -->
+
+## Licences and attribution
+
+- Flight data: adsb.lol — ODbL 1.0, attribution in-app.
+- Railway track geometry: © OpenStreetMap contributors — ODbL 1.0,
+  attribution in-app; the geometry asset and build script are kept in
+  this repository.
+- Map: © Mappls · CE Info Systems Ltd. — logo/copyright in-app.
+- Bus data: operator data via reclaim.city — credited in-app.
+- Photos: Wikimedia Commons — per-photo credit/licence in-app.
+- Pilot/ATC voices: simulated ElevenLabs audio, disclosed in-app.
+
+## Licence
+
+No licence has been chosen for this repository's own code yet. Until
+Entertain Studio adds one, all rights are reserved; the third-party
+data licences above still apply to that data.
+
+## Contributing
+
+Issues and suggestions are welcome. Please do not include keys,
+keystores, passwords or provider config files in any issue, PR or
+commit.
