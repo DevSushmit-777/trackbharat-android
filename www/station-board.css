@@ -1,0 +1,5 @@
+/* station-board.css — adapted from uploaded file; SCHEDULED board, no live API. */
+.tb-station-board{border:1px solid #1d3a4d;background:rgba(7,16,24,.97)!important;backdrop-filter:none}
+.tb-station-board h2{color:#eaf6fb}
+.tb-station-board a{color:#7dd3fc}
+@media (prefers-reduced-motion:reduce){.tb-station-board{transition:none}}
