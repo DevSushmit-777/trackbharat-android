@@ -66,7 +66,7 @@ it in the cloud — no Android Studio needed.
 
 ## Screenshots
 
-![TrackBharat flights — web capture, 2026-12-25](screenshots/web-flights-2026-12-25.png)
+![TrackBharat flights — web capture, 2026-12-25](screenshots/web-flights-2026-12-25.jpg)
 
 Web capture above (labelled, not a final Android build screenshot).
 Final-build Android captures still to add: plane tapped, flight
