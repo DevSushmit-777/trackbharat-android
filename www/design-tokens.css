@@ -1,0 +1,30 @@
+/* TrackBharat design tokens — railway green / signal amber.
+   Adapted from uploaded design-tokens.css to existing chrome:
+   orb mode dock, Categories, city chips, cat mascot stay. */
+:root{
+  --tb-bg:#0d2a2c; --tb-surface:#134143; --tb-surface2:#1a4f52;
+  --tb-border:#2e6b6f; --tb-text:#e7efe0; --tb-text-dim:#9db8ae;
+  --tb-accent:#f5a623; --tb-accent-dim:#d98a1e;
+  --tb-signal-red:#f87171; --tb-signal-green:#4ade80;
+}
+:root:not([data-theme]),:root[data-theme=night]{
+  --bg:var(--tb-bg); --surface:var(--tb-surface); --surface2:var(--tb-surface2);
+  --border:var(--tb-border); --text:var(--tb-text); --dim:var(--tb-text-dim);
+  --accent:var(--tb-accent); --on-accent:#0d2a2c; --amber:var(--tb-accent);
+  --red:var(--tb-signal-red); --radius:4px;
+  --space-surface:var(--tb-surface); --space-surface-alt:var(--tb-surface2);
+  --space-muted:var(--tb-text-dim); --space-border:var(--tb-border);
+  --space-accent:var(--tb-accent);
+}
+html,body{background:var(--bg)}
+.fr-app{background:var(--bg);color:var(--text)}
+/* sharp panels, borders not shadows */
+.glass,.sheet-solid,.dock-panel{
+  background:var(--surface)!important;border:1px solid var(--border);
+  border-radius:4px!important;box-shadow:none!important;
+  backdrop-filter:none!important;-webkit-backdrop-filter:none!important;
+}
+:focus-visible{outline:2px solid var(--tb-accent);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}
+}

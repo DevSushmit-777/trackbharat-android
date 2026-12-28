@@ -1,0 +1,17 @@
+/* Header control — existing app-header restyled, no duplicate
+   mode group / network select / layer toggles added. */
+:root:not([data-theme]) .app-header,:root[data-theme=night] .app-header{
+  background:linear-gradient(#0d2a2cf2,#0d2a2cd9 82%,#0d2a2c00)!important;
+  border-bottom:1px solid var(--border);box-shadow:none!important;
+}
+.fr-app>header{background:var(--surface);border-bottom:1px solid var(--border);box-shadow:none}
+/* city chips + category pills: sharp, signal-amber active */
+.pill-lite,.glossy-pill,.mode-chip{
+  border-radius:4px!important;background:var(--surface)!important;
+  border:1px solid var(--border)!important;color:var(--text)!important;
+  box-shadow:none!important;text-shadow:none!important;
+}
+.pill-lite--on,.glossy-pill--on{
+  background:var(--tb-accent)!important;border-color:var(--tb-accent)!important;color:#0d2a2c!important;
+}
+.live-dot{background:var(--tb-signal-green)!important}

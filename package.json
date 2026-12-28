@@ -1,11 +1,14 @@
 {
   "name": "trackbharat-android",
-  "version": "1.0.123",
+  "version": "1.0.124",
   "private": true,
   "description": "TrackBharat by Entertain Studio \u2014 Capacitor Android wrapper around the standalone web bundle in www/",
   "scripts": {
     "sync": "cap sync android",
-    "open": "cap open android"
+    "open": "cap open android",
+    "lint": "eslint www/*.js scripts/*.mjs",
+    "format": "prettier --write \"www/*.css\" \"*.json\"",
+    "format:check": "prettier --check \"www/*.css\" \"*.json\""
   },
   "dependencies": {
     "@capacitor/android": "^8.0.0",
@@ -13,7 +16,9 @@
   },
   "devDependencies": {
     "@capacitor/cli": "^8.0.0",
-    "typescript": "^5.6.0"
+    "typescript": "^5.6.0",
+    "eslint": "^8.57.0",
+    "prettier": "^3.3.0"
   },
   "author": "Entertain Studio"
 }

@@ -1,0 +1,8 @@
+/* Map controls — existing zoom/locate buttons sharp; no new
+   layer-toggle stack (mode dock already does this). */
+.zoom-pill,.icon-btn3d,.btn3d{
+  border-radius:4px!important;box-shadow:none!important;
+}
+.btn3d--primary{background:var(--tb-accent)!important;color:#0d2a2c!important;border-color:var(--tb-accent)!important}
+.mode-orb{border:1px solid var(--border)}
+.maplibregl-ctrl-group{border-radius:4px!important;box-shadow:none!important;border:1px solid var(--border)}
