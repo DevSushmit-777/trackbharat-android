@@ -58,13 +58,20 @@ it in the cloud — no Android Studio needed.
   Mappls config file, and never paste secret values into issues, PRs
   or docs.
 - The older debug-APK workflow is not the release path.
+- Debug Mappls fallback: debug/local builds without the Mappls
+  config secrets fall back to the web map so the app still starts;
+  the signed Play build always uses native Mappls as the single
+  Android map provider. A fallback map in a debug build is expected,
+  not a Play-build regression.
 
 ## Screenshots
 
-<!-- Add screenshots/ with final-build captures: flights map, plane
-     tapped, flight details, Follow, buses map, trains map with the
-     SCHEDULED label readable, train details timeline, Vande Bharat
-     sub-tab. Do not crop out the scheduled-positions label. -->
+![TrackBharat flights — web capture, 2026-12-25](screenshots/web-flights-2026-12-25.png)
+
+Web capture above (labelled, not a final Android build screenshot).
+Final-build Android captures still to add: plane tapped, flight
+details, Follow, buses, trains with the SCHEDULED label readable,
+train timeline, Vande Bharat sub-tab.
 
 ## Licences and attribution
 
