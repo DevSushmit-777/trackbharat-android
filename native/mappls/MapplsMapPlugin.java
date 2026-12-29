@@ -204,6 +204,12 @@ public class MapplsMapPlugin extends Plugin {
                 tintView.setBackgroundColor(
                         Color.argb(115, 128, 128, 128));
                 overlayMode = "grey-tint";
+            } else if ("light".equals(desiredView)) {
+                // Clean cream softening toward Positron look;
+                // basemap only, markers/UI above unaffected.
+                tintView.setBackgroundColor(
+                        Color.argb(30, 249, 245, 237));
+                overlayMode = "clean-cream";
             } else {
                 tintView.setBackgroundColor(Color.TRANSPARENT);
                 overlayMode = "none";
