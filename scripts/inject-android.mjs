@@ -7,7 +7,7 @@
 //
 // - compile/target SDK 36, min SDK 24 (Capacitor 8 template
 //   values, enforced in variables.gradle)
-// - versionCode 136, versionName 1.0.136
+// - versionCode 137, versionName 1.0.137
 // - Mappls (MapmyIndia) Mobile SDK: maven repo, services Gradle
 //   plugin, BoM + SDK dependency, native plugin source, and the
 //   owner's <appId>.a.conf / <appId>.a.olf config files copied
@@ -102,8 +102,8 @@ function mustReplace(s, re, replacement, what) {
 {
   const p = join(android, "app", "build.gradle");
   let s = read(p);
-  s = mustReplace(s, /versionCode\s+\d+/, "versionCode 136", "versionCode");
-  s = mustReplace(s, /versionName\s+"[^"]*"/, 'versionName "1.0.136"', "versionName");
+  s = mustReplace(s, /versionCode\s+\d+/, "versionCode 137", "versionCode");
+  s = mustReplace(s, /versionName\s+"[^"]*"/, 'versionName "1.0.137"', "versionName");
 
   if (!s.includes("signingConfigs")) {
     s = mustReplace(s, /buildTypes\s*\{/, `signingConfigs {
@@ -241,4 +241,4 @@ if (!skipMappls) {
   }
 }
 
-console.log("inject-android: done (SDK 36, versionCode 136, versionName 1.0.136)");
+console.log("inject-android: done (SDK 36, versionCode 137, versionName 1.0.137)");
