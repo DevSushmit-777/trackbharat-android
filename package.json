@@ -1,8 +1,8 @@
 {
   "name": "trackbharat-android",
-  "version": "1.0.144",
+  "version": "1.0.145",
   "private": true,
-  "description": "TrackBharat by Entertain Studio \u2014 Capacitor Android wrapper around the standalone web bundle in www/",
+  "description": "TrackBharat by Entertain Studio — Capacitor Android wrapper around the standalone web bundle in www/",
   "scripts": {
     "sync": "cap sync android",
     "open": "cap open android",
