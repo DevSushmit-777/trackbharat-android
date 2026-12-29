@@ -18,8 +18,15 @@
     playing = true;
     cur = new Audio(queue.shift());
     cur.onended = playNext;
-    cur.onerror = playNext;
-    cur.play().catch(playNext);
+    cur.onerror = function () { toast("Voice unavailable — announcement clip failed to load."); playNext(); };
+    cur.play().catch(function () { toast("Voice unavailable — tap again to allow audio."); queue = []; playing = false; cur = null; });
+  }
+  function toast(msg) {
+    var t = document.createElement("div");
+    t.textContent = msg;
+    t.style.cssText = "position:fixed;left:50%;bottom:96px;transform:translateX(-50%);z-index:300;background:rgba(7,16,24,.97);color:#eaf6fb;border:1px solid #1d3a4d;border-radius:999px;padding:10px 16px;font:600 13px system-ui;box-shadow:0 12px 32px rgba(0,0,0,.5)";
+    document.body.appendChild(t);
+    setTimeout(function () { t.remove(); }, 3500);
   }
   function speak(list) { queue = list.slice(); if (!playing) playNext(); }
   function stop() { queue = []; if (cur) { cur.pause(); cur = null; } playing = false; }
