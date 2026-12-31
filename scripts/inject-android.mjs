@@ -106,6 +106,12 @@ function mustReplace(s, re, replacement, what) {
   write(p, s);
 }
 
+/* ---- keep saved items / profile out of cloud and device-transfer backups ---- */
+{
+  const p = join(android, "app", "src", "main", "AndroidManifest.xml");
+  write(p, mustReplace(read(p), /android:allowBackup="(true|false)"/, 'android:allowBackup="false"', "allowBackup"));
+}
+
 /* ---- version + signing + Mappls deps (app/build.gradle) ---- */
 {
   const p = join(android, "app", "build.gradle");

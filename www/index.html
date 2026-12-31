@@ -376,6 +376,7 @@ html.tb-more .fr-app.fr-app.fr-app .sheet-solid.sheet-in{max-height:72vh!importa
    var item=document.createElement('button'),text=src.textContent.trim();if(/Categories/.test(text))return;item.type='button';var gear=/ settings$/.test(src.getAttribute('aria-label')||'')&&src.closest('header');if(gear&&[].some.call(document.querySelectorAll('.fr-app .bottom-bar>button'),function(b){return /Settings/.test(b.textContent)}))return;
    item.textContent=src.getAttribute('aria-label')==='Open menu'?'\u2630 Menu':/Categories/.test(text)?'\u2630 Categories':text==='\ud83d\udc64'?'\ud83d\udc64 Account':/ settings$/.test(src.getAttribute('aria-label')||'')?'\u2699\ufe0f Display settings':names[text]||src.getAttribute('aria-label')||text;
    item.onclick=function(ev){ev.stopPropagation();close();src.click()};menu.appendChild(item)});
+  var pp=document.createElement('button');pp.type='button';pp.textContent='\uD83D\uDD12 Privacy policy';pp.onclick=function(){location.href='privacy.html'};menu.appendChild(pp);
   document.body.appendChild(menu);dots.setAttribute('aria-expanded','true')};
  document.addEventListener('click',close);document.body.appendChild(dots)})</script><script>window.tbRoute=function(pts,project){
  var box=document.querySelector('.maplibregl-map');if(!box)return;
