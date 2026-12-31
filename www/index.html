@@ -337,6 +337,17 @@ html body section:has(input[placeholder*="number"]) input{background:#fff!import
 /* coloured glass title bar */
 :root .fr-app.fr-app.fr-app>header>div:first-of-type{background:#5b21b6!important;border-color:rgba(255,255,255,.35)!important;box-shadow:0 8px 24px rgba(91,33,182,.35),inset 0 1px 0 rgba(255,255,255,.3)!important}
 :root .fr-app.fr-app.fr-app>header>div:first-of-type :is(span,div,h1),:root .fr-app.fr-app.fr-app>header>div:first-of-type>span.flex-1>span:last-child,:root .fr-app.fr-app.fr-app>header>div:first-of-type>span.flex-1 [class*="text-[var(--accent)]"]{color:#fff!important}
+/* keep the top bar below the phone's status bar */
+:root .fr-app.fr-app.fr-app>header{padding-top:calc(var(--safe-area-inset-top,env(safe-area-inset-top,0px)) + 8px)!important}
+html body #tb-dots{top:calc(var(--safe-area-inset-top,env(safe-area-inset-top,0px)) + 16px)}
+html body #tb-menu{top:calc(var(--safe-area-inset-top,env(safe-area-inset-top,0px)) + 64px)}
+/* sliding highlight under the chosen city */
+:root .fr-app.fr-app.fr-app>header>nav.overflow-x-auto,:root .fr-app.fr-app.fr-app .absolute.inset-x-2.z-40>nav.overflow-x-auto{position:relative}
+:root .fr-app.fr-app.fr-app>header>nav.overflow-x-auto::before,:root .fr-app.fr-app.fr-app .absolute.inset-x-2.z-40>nav.overflow-x-auto::before{content:"";position:absolute;left:0;top:3px;height:32px;width:var(--tb-w,0);transform:translateX(var(--tb-x,0));border-radius:16px;background-color:#db1d6d;box-shadow:0 4px 12px rgba(219,29,109,.4)}
+:root .fr-app.fr-app.fr-app>header>nav.overflow-x-auto.tb-ready::before,:root .fr-app.fr-app.fr-app .absolute.inset-x-2.z-40>nav.overflow-x-auto.tb-ready::before{transition:transform .35s cubic-bezier(.3,1.3,.5,1),width .35s ease}
+:root .fr-app.fr-app.fr-app>header>nav.overflow-x-auto>button,:root .fr-app.fr-app.fr-app .absolute.inset-x-2.z-40>nav.overflow-x-auto>button{position:relative;z-index:1;transition:color .2s,-webkit-text-fill-color .2s}
+:root .fr-app.fr-app.fr-app>header>nav.overflow-x-auto>button:is(.pill-lite--on,[aria-pressed=true]),:root .fr-app.fr-app.fr-app .absolute.inset-x-2.z-40>nav.overflow-x-auto>button:is(.pill-lite--on,[aria-pressed=true]){background:transparent!important;box-shadow:none!important}
+@media (prefers-reduced-motion:reduce){:root .fr-app.fr-app.fr-app>header>nav.overflow-x-auto.tb-ready::before,:root .fr-app.fr-app.fr-app .absolute.inset-x-2.z-40>nav.overflow-x-auto.tb-ready::before{transition:none}}
 </style><script>addEventListener('DOMContentLoaded',function(){
  var dots=document.createElement('button'),menu=null;
  dots.id='tb-dots';dots.type='button';dots.textContent='\u22ee';dots.setAttribute('aria-label','Settings and more');dots.setAttribute('aria-haspopup','true');
@@ -365,7 +376,14 @@ html body *,html body *::before,html body *::after{background-image:none!importa
 html body .dock-panel .mode-orb>span:first-child{background-color:#5b21b6!important}
 html body .dock-panel .mode-orb[aria-selected="true"]>span:first-child{background-color:#db1d6d!important}
 :root .fr-app.fr-app.fr-app .brand-orb{background-color:#fff!important}
-</style></head>
+</style><script>(function(){var queued=0;
+function place(){queued=0;document.querySelectorAll('.fr-app nav.overflow-x-auto').forEach(function(n){
+ var b=n.querySelector(':scope>button.pill-lite--on,:scope>button[aria-pressed="true"]'),w=b?b.offsetWidth+'px':'0px',x=b?b.offsetLeft+'px':'0px';
+ if(n.style.getPropertyValue('--tb-w')===w&&n.style.getPropertyValue('--tb-x')===x)return;
+ n.style.setProperty('--tb-w',w);n.style.setProperty('--tb-x',x);
+ if(b)requestAnimationFrame(function(){requestAnimationFrame(function(){n.classList.add('tb-ready')})})})}
+function queue(){if(!queued)queued=requestAnimationFrame(place)}
+addEventListener('DOMContentLoaded',function(){new MutationObserver(queue).observe(document.body,{subtree:true,childList:true,characterData:true,attributes:true,attributeFilter:['class','aria-pressed']});addEventListener('resize',queue);queue()})})();</script></head>
   <body>
     <div
       data-generated-space-root=""
