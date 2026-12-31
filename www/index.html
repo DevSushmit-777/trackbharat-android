@@ -4,7 +4,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no" />
     <meta name="color-scheme" content="dark" />
-    <meta name="theme-color" content="#071018" />
+    <meta name="theme-color" content="#0b3346" />
     <meta name="mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
@@ -13,7 +13,10 @@
     <link rel="manifest" href="./assets/manifest-9te26fs9.webmanifest" />
     <!-- Warm connections to tile/feed hosts so first tiles and
          vehicles don't pay DNS+TLS serially (standalone Android). -->
-    <link rel="preconnect" href="https://tile.openstreetmap.de" crossorigin />
+    <link rel="preconnect" href="https://tiles.openfreemap.org" crossorigin />
+    <link rel="preconnect" href="https://tiles.versatiles.org" crossorigin />
+    <link rel="dns-prefetch" href="https://tiles.openfreemap.org" />
+    <script>window.__tbStylePreload=fetch("https://tiles.openfreemap.org/styles/positron").then(r=>r.ok?r.text():null).catch(()=>null);</script>
     <link rel="preconnect" href="https://api.adsb.lol" crossorigin />
     <link rel="icon" type="image/png" sizes="192x192" href="./assets/icon-192-jzhc7ze8.png" />
     <link rel="apple-touch-icon" href="./assets/icon-192-jzhc7ze8.png" />
@@ -79,6 +82,24 @@ button:active{transform:scale(.96);filter:brightness(1.18)}
 .dock-panel{background:rgba(10,26,38,.96)!important;border-radius:28px!important}
 .mode-orb{border-radius:20px;padding:10px 4px!important}
 .mode-orb[aria-selected="true"]{background:rgba(45,212,191,.14);outline:1px solid rgba(45,212,191,.55)}
+</style><style id="tb-palette38-150">
+/* 38% golden palette: base H199 S84 B72; light S*0.382=#7da5b8 pale #a8def7;
+   dark B*0.382=#0b3346 deep #11222a; accent hue-137.5=61.5 #b4b81d.
+   Roles 60 neutral / 30 primary-dark / 10 accent. */
+:root{--tb-primary:#1d87b8;--tb-light:#7da5b8;--tb-pale:#a8def7;--tb-dark:#0b3346;--tb-deep:#11222a;--tb-accent:#b4b81d;--tb-accent-pale:#f8faaa;
+--bg:#11222a;--surface:#0b3346;--surface2:#123f55;--text:#eef7fb;--dim:#a8c6d4;--border:#1d5a78;--accent:#1d87b8;--on-accent:#fff;--amber:#b4b81d;--red:#f87171;--radius:16px}
+:root[data-theme=light]{--bg:#d7ebf5;--surface:#f4fafc;--surface2:#a8def7;--text:#122229;--dim:#4b6673;--border:#7da5b8;--accent:#1d87b8;--on-accent:#fff;--amber:#7a7d12}
+:root[data-theme=radar]{--bg:#081a12;--surface:#0b2e1e;--surface2:#123f2a;--text:#dff7e8;--dim:#8fc7a8;--border:#1d5a3c;--accent:#2fbf71;--amber:#b4b81d}
+:root[data-theme=sunset]{--bg:#241126;--surface:#33163a;--surface2:#45204a;--text:#fdf0e6;--dim:#d8b4c8;--border:#5f2c63;--accent:#e86a92;--amber:#f2a541}
+:root[data-theme=ocean]{--bg:#0b3346;--surface:#0e4258;--surface2:#12536e;--text:#eef7fb;--dim:#a8c6d4;--border:#1d6a8a;--accent:#1d87b8;--amber:#b4b81d}
+:root[data-theme=mono]{--bg:#14181a;--surface:#1e2427;--surface2:#2a3236;--text:#f2f5f6;--dim:#a9b6bb;--border:#3d4a4f;--accent:#7da5b8;--amber:#d7ebf5}
+:root[data-theme=neon]{--bg:#160b2e;--surface:#211243;--surface2:#2e1a5c;--text:#f4efff;--dim:#bda8e8;--border:#472a8a;--accent:#b45ce8;--amber:#b4b81d}
+:root[data-theme=desert]{--bg:#241806;--surface:#33220c;--surface2:#452f14;--text:#fff4e0;--dim:#d8bd8f;--border:#5f451f;--accent:#d98a1d;--amber:#b4b81d}
+html,body{background:var(--bg);color:var(--text)}
+.fr-app{background:linear-gradient(160deg,var(--tb-pale) 0%,#eef7fb 38%,var(--tb-light) 100%)}
+button{accent-color:var(--tb-accent)}
+button:focus-visible,[role=button]:focus-visible{outline:2px solid var(--tb-accent);outline-offset:2px}
+::selection{background:var(--tb-accent-pale);color:var(--tb-deep)}
 </style></head>
   <body>
     <div
@@ -147,6 +168,6 @@ button:active{transform:scale(.96);filter:brightness(1.18)}
         window.setTimeout(show, 15000);
       })();
     </script>
-  <script src="./bus3d-three.js"></script>
-<script src="./announce.js"></script><script src="./tb-extras.js"></script></body>
+  <script defer src="./bus3d-three.js"></script>
+<script defer src="./announce.js"></script><script defer src="./tb-extras.js"></script></body>
 </html>
