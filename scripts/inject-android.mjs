@@ -88,6 +88,14 @@ function mustReplace(s, re, replacement, what) {
   console.log(`decoded ${decoded} base64 web assets; ${mp3s.length} voice mp3s present`);
 }
 
+/* Old hashed bundles committed next to new ones ship inside the app. */
+{
+  const used = readFileSync(join(root, "www", "index.html"), "utf8");
+  const stale = readdirSync(join(root, "www", "assets"))
+    .filter((f) => /^index-.*\.(js|css)$/.test(f) && !used.includes(f));
+  if (stale.length) fail(`delete stale bundles from www/assets: ${stale.join(", ")}`);
+}
+
 /* ---- SDK versions (variables.gradle) ---- */
 {
   const p = join(android, "variables.gradle");
