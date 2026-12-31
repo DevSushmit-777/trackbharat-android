@@ -348,6 +348,10 @@ html body #tb-menu{top:calc(var(--safe-area-inset-top,env(safe-area-inset-top,0p
 :root .fr-app.fr-app.fr-app>header>nav.overflow-x-auto>button,:root .fr-app.fr-app.fr-app .absolute.inset-x-2.z-40>nav.overflow-x-auto>button{position:relative;z-index:1;transition:color .2s,-webkit-text-fill-color .2s}
 :root .fr-app.fr-app.fr-app>header>nav.overflow-x-auto>button:is(.pill-lite--on,[aria-pressed=true]),:root .fr-app.fr-app.fr-app .absolute.inset-x-2.z-40>nav.overflow-x-auto>button:is(.pill-lite--on,[aria-pressed=true]){background:transparent!important;box-shadow:none!important}
 @media (prefers-reduced-motion:reduce){:root .fr-app.fr-app.fr-app>header>nav.overflow-x-auto.tb-ready::before,:root .fr-app.fr-app.fr-app .absolute.inset-x-2.z-40>nav.overflow-x-auto.tb-ready::before{transition:none}}
+/* short details sheet so the chosen vehicle stays visible */
+:root .fr-app.fr-app.fr-app .sheet-in{max-height:40vh!important;bottom:calc(var(--safe-area-inset-bottom,env(safe-area-inset-bottom,0px)) + 8px)!important;z-index:110}
+:root .fr-app.fr-app.fr-app .sheet-in div[class*="overflow-hidden"][class*="rounded-2xl"]{height:112px!important;aspect-ratio:auto!important}
+html:has(.fr-app .sheet-in) .fr-app :is(.bottom-bar,.zoom-pill,button.fixed){display:none!important}
 </style><script>addEventListener('DOMContentLoaded',function(){
  var dots=document.createElement('button'),menu=null;
  dots.id='tb-dots';dots.type='button';dots.textContent='\u22ee';dots.setAttribute('aria-label','Settings and more');dots.setAttribute('aria-haspopup','true');
@@ -383,7 +387,13 @@ function place(){queued=0;document.querySelectorAll('.fr-app nav.overflow-x-auto
  n.style.setProperty('--tb-w',w);n.style.setProperty('--tb-x',x);
  if(b)requestAnimationFrame(function(){requestAnimationFrame(function(){n.classList.add('tb-ready')})})})}
 function queue(){if(!queued)queued=requestAnimationFrame(place)}
-addEventListener('DOMContentLoaded',function(){new MutationObserver(queue).observe(document.body,{subtree:true,childList:true,characterData:true,attributes:true,attributeFilter:['class','aria-pressed']});addEventListener('resize',queue);queue()})})();</script></head>
+addEventListener('DOMContentLoaded',function(){new MutationObserver(queue).observe(document.body,{subtree:true,childList:true,characterData:true,attributes:true,attributeFilter:['class','aria-pressed']});addEventListener('resize',queue);queue()})})();</script><script>(function(){var shown=null,timer=0;
+/* when a sheet opens, move the map if the chosen vehicle would be under it */
+function reveal(){var sheet=document.querySelector('.fr-app .sheet-in'),map=window.__tbMap,pin=document.querySelector('.fr-app button.left-0.top-0[aria-pressed="true"]');
+ if(!sheet||!map||!pin)return;var box=map.getContainer().getBoundingClientRect(),m=pin.style.transform.match(/translate3d\(([-\d.]+)px, ([-\d.]+)px/);if(!m)return;var x=+m[1],y=+m[2],
+ top=130,bottom=sheet.offsetTop-48;if(y>=top&&y<=bottom)return;map.easeTo({center:map.unproject([x,y]),offset:[0,(top+bottom)/2-box.height/2],duration:400})}
+addEventListener('DOMContentLoaded',function(){new MutationObserver(function(){var s=document.querySelector('.fr-app .sheet-in');
+ if(s===shown)return;shown=s;clearTimeout(timer);if(s)timer=setTimeout(reveal,500)}).observe(document.body,{subtree:true,childList:true})})})();</script></head>
   <body>
     <div
       data-generated-space-root=""
