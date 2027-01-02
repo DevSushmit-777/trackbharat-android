@@ -453,7 +453,26 @@ document.addEventListener('touchmove',function(e){var map=window.__tbMap;if(!map
 :root .fr-app.fr-app.fr-app .bottom-bar>button[aria-label^="Transport mode: Buses"],:root body .mode-orb.mode-orb.mode-orb[aria-label^="Buses"]>span:first-child{background-color:#0f766e!important}
 :root .fr-app.fr-app.fr-app .bottom-bar>button[aria-label^="Transport mode: Trains"],:root body .mode-orb.mode-orb.mode-orb[aria-label^="Trains"]>span:first-child{background-color:#b45309!important}
 :root .fr-app.fr-app.fr-app .bottom-bar>button[aria-label^="Transport mode: Ships"],:root body .mode-orb.mode-orb.mode-orb[aria-label^="Ships"]>span:first-child{background-color:#0369a1!important}
-</style></head>
+</style><script id="tb-stick">(function(){
+/* draw trains and buses on the rail and road lines of the map itself: the stored tracks and live
+   GPS fixes are too coarse to follow curves. shortcut: nearest line wins, so a bus beside a
+   parallel road can pick that one; match against the route shape if that matters. */
+var CELL={train:0.01,bus:0.002},ROADS={motorway:1,trunk:1,primary:1,secondary:1,tertiary:1,minor:1,busway:1},
+ LIMIT={train:600,bus:35},grid={train:{},bus:{}},wanted=0,builtAt='',seen=null;
+function add(kind,a,b){var C=CELL[kind],x0=Math.floor(Math.min(a[0],b[0])/C),x1=Math.floor(Math.max(a[0],b[0])/C),
+ y0=Math.floor(Math.min(a[1],b[1])/C),y1=Math.floor(Math.max(a[1],b[1])/C);
+ for(var x=x0;x<=x1;x++)for(var y=y0;y<=y1;y++)(grid[kind][x+','+y]||(grid[kind][x+','+y]=[])).push([a,b])}
+function build(map){if(Date.now()-wanted>3000||map.getZoom()<11||!map.getSource('openmaptiles'))return;
+ var key=map.getBounds().toArray().join()+map.areTilesLoaded();if(key===builtAt)return;builtAt=key;grid={train:{},bus:{}};
+ map.querySourceFeatures('openmaptiles',{sourceLayer:'transportation'}).forEach(function(f){var c=f.properties['class'],kind=c==='rail'?'train':ROADS[c]?'bus':null,g=f.geometry;if(!kind)return;
+  (g.type==='LineString'?[g.coordinates]:g.type==='MultiLineString'?g.coordinates:[]).forEach(function(line){for(var i=1;i<line.length;i++)add(kind,line[i-1],line[i])})})}
+window.tbStick=function(kind,lat,lon){if(!LIMIT[kind])return null;wanted=Date.now();var map=window.__tbMap;if(!map||map.getZoom()<11)return null;
+ var C=CELL[kind],k=Math.cos(lat*Math.PI/180),r=Math.ceil(LIMIT[kind]/(C*111000*k)),cx=Math.floor(lon/C),cy=Math.floor(lat/C),best=LIMIT[kind]/111000,hit=null;best*=best;
+ for(var x=cx-r;x<=cx+r;x++)for(var y=cy-r;y<=cy+r;y++){var list=grid[kind][x+','+y];if(!list)continue;
+  for(var i=0;i<list.length;i++){var a=list[i][0],b=list[i][1],dx=(b[0]-a[0])*k,dy=b[1]-a[1],t=((lon-a[0])*k*dx+(lat-a[1])*dy)/(dx*dx+dy*dy||1);t=t<0?0:t>1?1:t;
+   var ex=(a[0]-lon)*k+t*dx,ey=a[1]-lat+t*dy,d=ex*ex+ey*ey;if(d<best){best=d;hit=[a[1]+t*dy,a[0]+t*(b[0]-a[0])]}}}
+ return hit};
+setInterval(function(){var map=window.__tbMap;if(!map)return;if(map!==seen){seen=map;builtAt='';map.on('idle',function(){build(map)})}if(!map.isMoving())build(map)},700)})();</script></head>
   <body>
     <div
       data-generated-space-root=""
