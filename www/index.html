@@ -412,7 +412,16 @@ addEventListener('DOMContentLoaded',function(){new MutationObserver(function(){v
  if(s===cur)return;cur=s;root.classList.remove('tb-more');if(size)size.disconnect();
  if(!s){if(btn)btn.remove();btn=null;return}
  if(!btn){btn=document.createElement('button');btn.id='tb-more';btn.type='button';btn.onclick=function(){root.classList.toggle('tb-more');if(!root.classList.contains('tb-more'))cur.scrollTop=0;label()};document.body.appendChild(btn)}
- label();if(size)size.observe(s)}).observe(document.body,{subtree:true,childList:true})})})();</script></head>
+ label();if(size)size.observe(s)}).observe(document.body,{subtree:true,childList:true})})})();</script><script>(function(){
+/* coarse water and main roads under the detailed map, so zooming never shows an empty square.
+   z5 data is about one screen pixel accurate up to zoom 9, so the layers stop there. */
+function under(map){var src=map.getSource('openmaptiles');if(!src||!src.tiles||map.getSource('tb-base'))return;
+ var layers=map.getStyle().layers,before=(layers.find(function(l){return l.type!=='background'})||{}).id,
+ water=map.getLayer('water')&&map.getPaintProperty('water','fill-color')||'#c9dbe3';
+ map.addSource('tb-base',{type:'vector',tiles:src.tiles,maxzoom:5});
+ map.addLayer({id:'tb-base-water',type:'fill',source:'tb-base','source-layer':'water',maxzoom:9,paint:{'fill-color':water}},before);
+ map.addLayer({id:'tb-base-roads',type:'line',source:'tb-base','source-layer':'transportation',maxzoom:9,filter:['match',['get','class'],['motorway','trunk','primary'],true,false],paint:{'line-color':'#d9cfe6','line-width':1}},before)}
+var seen=null;setInterval(function(){var map=window.__tbMap;if(!map||map===seen)return;seen=map;var run=function(){try{under(map)}catch(e){console.warn('tb-base',e)}};map.on('sourcedata',run);map.on('styledata',run);run()},300)})();</script></head>
   <body>
     <div
       data-generated-space-root=""
