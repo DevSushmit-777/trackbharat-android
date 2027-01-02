@@ -448,6 +448,11 @@ document.addEventListener('touchmove',function(e){var map=window.__tbMap;if(!map
 .mode-orb{transition:transform .4s cubic-bezier(.34,1.8,.5,1)!important}
 .mode-orb:active{transform:scale(.9)!important;transition-duration:.08s!important}
 @media (prefers-reduced-motion:reduce){:root .fr-app.fr-app.fr-app .bottom-bar>button:first-child,.bottom-bar>button>span:first-child,.mode-orb{transition:none!important}}
+/* one flat colour per mode, on the button and in the picker */
+:root .fr-app.fr-app.fr-app .bottom-bar>button[aria-label^="Transport mode: Flights"],:root body .mode-orb.mode-orb.mode-orb[aria-label^="Flights"]>span:first-child{background-color:#5b21b6!important}
+:root .fr-app.fr-app.fr-app .bottom-bar>button[aria-label^="Transport mode: Buses"],:root body .mode-orb.mode-orb.mode-orb[aria-label^="Buses"]>span:first-child{background-color:#0f766e!important}
+:root .fr-app.fr-app.fr-app .bottom-bar>button[aria-label^="Transport mode: Trains"],:root body .mode-orb.mode-orb.mode-orb[aria-label^="Trains"]>span:first-child{background-color:#b45309!important}
+:root .fr-app.fr-app.fr-app .bottom-bar>button[aria-label^="Transport mode: Ships"],:root body .mode-orb.mode-orb.mode-orb[aria-label^="Ships"]>span:first-child{background-color:#0369a1!important}
 </style></head>
   <body>
     <div
