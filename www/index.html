@@ -433,21 +433,21 @@ document.addEventListener('touchmove',function(e){var map=window.__tbMap;if(!map
  var a=e.touches[0],b=e.touches[1],d=Math.hypot(a.clientX-b.clientX,a.clientY-b.clientY),r=box.getBoundingClientRect();
  if(last&&d>0)map.easeTo({zoom:map.getZoom()+Math.log2(d/last),around:map.unproject([(a.clientX+b.clientX)/2-r.left,(a.clientY+b.clientY)/2-r.top]),duration:0});
  last=d},{capture:true,passive:true})})();</script><style id="tb-modes-155">
-/* bigger modes pill with a press-and-grab feel */
+/* flat modes pill with a picture of the current vehicle */
 :root .fr-app.fr-app.fr-app .bottom-bar{overflow:visible!important;margin-bottom:24px!important}
-:root .fr-app.fr-app.fr-app .bottom-bar>button:first-child{min-height:56px!important;padding:4px 24px 4px 8px!important;gap:8px!important;font-size:16px!important;cursor:grab;
- border:2px solid #fff!important;overflow:visible!important;
- box-shadow:inset 0 2px 0 rgba(255,255,255,.35),inset 0 -3px 0 rgba(0,0,0,.18),0 6px 0 #3b1478,0 14px 22px rgba(46,16,101,.45)!important;
- transition:transform .45s cubic-bezier(.34,1.8,.5,1),box-shadow .2s ease!important}
-:root .fr-app.fr-app.fr-app .bottom-bar>button:first-child>span:first-child{width:48px!important;height:48px!important;transition:transform .45s cubic-bezier(.34,1.8,.5,1);
- background:#fff!important;border-radius:50%;box-shadow:0 3px 0 rgba(0,0,0,.22)}
-:root .fr-app.fr-app.fr-app .bottom-bar>button:first-child>span:first-child img{width:44px!important;height:44px!important;object-fit:contain}
-:root .fr-app.fr-app.fr-app .bottom-bar>button:first-child:active{transform:translateY(5px) scale(.94);cursor:grabbing;
- box-shadow:inset 0 3px 8px rgba(0,0,0,.28),0 1px 0 #3b1478,0 4px 8px rgba(46,16,101,.35)!important;transition-duration:.08s!important}
-:root .fr-app.fr-app.fr-app .bottom-bar>button:first-child:active>span:first-child{transform:rotate(-14deg) scale(1.15);transition-duration:.08s}
+:root .fr-app.fr-app.fr-app .bottom-bar>button:first-child{min-height:56px!important;padding:4px 20px 4px 12px!important;gap:12px!important;font-size:16px!important;
+ border:0!important;box-shadow:none!important;transition:transform .45s cubic-bezier(.34,1.8,.5,1)!important}
+:root .fr-app.fr-app.fr-app .bottom-bar>button:first-child:active{transform:scale(.94);transition-duration:.08s!important}
+.bottom-bar>button[aria-label^="Transport mode:"]>span:first-child{position:relative;width:80px!important;height:48px!important;transition:transform .45s cubic-bezier(.34,1.8,.5,1)}
+.bottom-bar>button[aria-label^="Transport mode:"]:active>span:first-child{transform:translateX(8px);transition-duration:.12s}
+.bottom-bar>button[aria-label^="Transport mode: Flights"]>span:first-child>*,.bottom-bar>button[aria-label^="Transport mode: Buses"]>span:first-child>*,.bottom-bar>button[aria-label^="Transport mode: Trains"]>span:first-child>*{display:none!important}
+.bottom-bar>button[aria-label^="Transport mode:"]>span:first-child::after{content:"";position:absolute;inset:0;background:center/contain no-repeat}
+.bottom-bar>button[aria-label^="Transport mode: Flights"]>span:first-child::after{inset:0 16px;background-image:url(./assets/plane-a320-wkyckdcd.png)!important;transform:rotate(90deg)}
+.bottom-bar>button[aria-label^="Transport mode: Buses"]>span:first-child::after{background-image:url(./assets/bus-3d-2.png)!important}
+.bottom-bar>button[aria-label^="Transport mode: Trains"]>span:first-child::after{background-image:url(./assets/train-side.svg)!important}
 .mode-orb{transition:transform .4s cubic-bezier(.34,1.8,.5,1)!important}
 .mode-orb:active{transform:scale(.9)!important;transition-duration:.08s!important}
-@media (prefers-reduced-motion:reduce){:root .fr-app.fr-app.fr-app .bottom-bar>button:first-child,:root .fr-app.fr-app.fr-app .bottom-bar>button:first-child>span:first-child,.mode-orb{transition:none!important}}
+@media (prefers-reduced-motion:reduce){:root .fr-app.fr-app.fr-app .bottom-bar>button:first-child,.bottom-bar>button>span:first-child,.mode-orb{transition:none!important}}
 </style></head>
   <body>
     <div
