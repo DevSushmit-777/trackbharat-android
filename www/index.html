@@ -421,7 +421,18 @@ function under(map){var src=map.getSource('openmaptiles');if(!src||!src.tiles||m
  map.addSource('tb-base',{type:'vector',tiles:src.tiles,maxzoom:5});
  map.addLayer({id:'tb-base-water',type:'fill',source:'tb-base','source-layer':'water',maxzoom:9,paint:{'fill-color':water}},before);
  map.addLayer({id:'tb-base-roads',type:'line',source:'tb-base','source-layer':'transportation',maxzoom:9,filter:['match',['get','class'],['motorway','trunk','primary'],true,false],paint:{'line-color':'#d9cfe6','line-width':1}},before)}
-var seen=null;setInterval(function(){var map=window.__tbMap;if(!map||map===seen)return;seen=map;var run=function(){try{under(map)}catch(e){console.warn('tb-base',e)}};map.on('sourcedata',run);map.on('styledata',run);run()},300)})();</script></head>
+var seen=null;setInterval(function(){var map=window.__tbMap;if(!map||map===seen)return;seen=map;var run=function(){try{under(map)}catch(e){console.warn('tb-base',e)}};map.on('sourcedata',run);map.on('styledata',run);run()},300)})();</script><script>(function(){
+/* two fingers: tell the app to leave the camera alone, and zoom when a finger is on a vehicle icon
+   (the icons sit outside the map, so MapLibre never sees that finger). */
+var last=null,icon='button.left-0.top-0.z-20';
+function count(e){window.__tbTouch=e.touches.length;last=null}
+['touchstart','touchend','touchcancel'].forEach(function(t){document.addEventListener(t,count,{capture:true,passive:true})});
+document.addEventListener('touchmove',function(e){var map=window.__tbMap;if(!map||e.touches.length!==2){last=null;return}
+ var box=map.getContainer(),onIcon=0,onMap=0;[].forEach.call(e.touches,function(t){if(t.target.closest(icon))onIcon++;else if(box.contains(t.target))onMap++});
+ if(!onIcon||onIcon+onMap!==2){last=null;return}
+ var a=e.touches[0],b=e.touches[1],d=Math.hypot(a.clientX-b.clientX,a.clientY-b.clientY),r=box.getBoundingClientRect();
+ if(last&&d>0)map.easeTo({zoom:map.getZoom()+Math.log2(d/last),around:map.unproject([(a.clientX+b.clientX)/2-r.left,(a.clientY+b.clientY)/2-r.top]),duration:0});
+ last=d},{capture:true,passive:true})})();</script></head>
   <body>
     <div
       data-generated-space-root=""
